@@ -34,7 +34,7 @@ recuperar ultimo ano
 
 
 
-select * from siconv_raquel.empresa where cnpj='04398459000146' order by cnpj;
+select * from siconv_raquel.empresa where cnpj='xxxx' order by cnpj;
 
 select 
 	max(tb.anoAprovacao),
