@@ -64,6 +64,20 @@ inner join (select max(anoAprovacao) as ano, cnpj from siconv_raquel.empresa gro
 select * from siconv_raquel.empresa where cnpj = 'xxxxx';
 
 
--- 00064494000178
+-- xxx
 select * from empresa as emp
 	inner join siconv_raquel.empresa as p on emp.cnpj = p.cnpj
+
+
+++++++++++++++++++++++++++++++++++++++
+
+update empresa as t1, (select distinct
+	t1.anoAprovacao, 
+    t1.cnpj, 
+    t1.idModalidade 
+from  
+	siconv_raquel.empresa t1 
+inner join (select max(anoAprovacao) as ano, cnpj from siconv_raquel.empresa group by cnpj) tb 
+	on (t1.anoAprovacao = tb.ano
+		and t1.cnpj = tb.cnpj)) t2
+	set t1.idModalidade = t2.idModalidade where t1.cnpj = t2.cnpj;
